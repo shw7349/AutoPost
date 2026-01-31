@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    {"keyword": "AI 조직 도입 방법", "source": "트렌드코리아2026", "trend_score": 92, "volume_hint": "high", "category": "비즈니스/기술", "notes": "AX조직 트렌드"},
+    {"keyword": "헬스 인텔리전스 웨어러블", "source": "트렌드코리아2026", "trend_score": 88, "volume_hint": "medium", "category": "건강/기술", "notes": "건강 데이터 관리"},
+    {"keyword": "홈퍼니싱 인테리어 꿀팁", "source": "2026 1월 트렌드", "trend_score": 85, "volume_hint": "high", "category": "라이프스타일", "notes": "집꾸미기 트렌드"},
+    {"keyword": "얼굴 결제 시스템 안전성", "source": "2026 1월 트렌드", "trend_score": 82, "volume_hint": "medium", "category": "기술/금융", "notes": "페이스페이"},
+    {"keyword": "픽셀라이프 숏폼 콘텐츠", "source": "트렌드코리아2026", "trend_score": 80, "volume_hint": "high", "category": "미디어", "notes": "짧은 콘텐츠 트렌드"},
+    {"keyword": "1.5가구 라이프스타일", "source": "트렌드코리아2026", "trend_score": 78, "volume_hint": "low", "category": "라이프스타일", "notes": "새로운 관계 형태"},
+    {"keyword": "서바이벌 프로그램 추천", "source": "2026 1월 핫이슈", "trend_score": 75, "volume_hint": "high", "category": "엔터테인먼트", "notes": "선정적 가능성"},
+    {"keyword": "제로클릭 검색 활용법", "source": "트렌드코리아2026", "trend_score": 77, "volume_hint": "medium", "category": "기술", "notes": "검색 패러다임 변화"}
+  ],
+  "recent_posts": [],
+  "site_config": {
+    "site_topic": "라이프스타일/자기계발",
+    "banned_topics": ["정치", "종교", "도박", "성인", "의료조언", "투자조언"],
+    "preferred_categories": ["라이프스타일", "자기계발", "기술활용", "인테리어"],
+    "language": "ko",
+    "tone": "친절하고 명확한 설명체",
+    "target_length": "2000-2500자",
+    "cta_policy": "과장 없이 자연스럽게"
+  }
+}

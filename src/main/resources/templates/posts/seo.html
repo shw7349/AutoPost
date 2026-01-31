@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${post.title ?: post.mainKeyword} + ' - SEO'">SEO - AutoPost</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a th:href="@{/}" class="logo">AutoPost</a>
+            <nav class="nav">
+                <a th:href="@{/}">Posts</a>
+                <a th:href="@{/h2-console}" target="_blank">DB Console</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main container">
+        <div class="breadcrumb">
+            <a th:href="@{/}">Posts</a> &gt;
+            <a th:href="@{/posts/{id}(id=${post.id})}" th:text="${post.executionDate}">2026-01-30</a> &gt;
+            <span>SEO</span>
+        </div>
+
+        <div class="post-tabs">
+            <a th:href="@{/posts/{id}(id=${post.id})}" class="tab">Content</a>
+            <a th:href="@{/posts/{id}/wp(id=${post.id})}" class="tab">WP Preview</a>
+            <a th:href="@{/posts/{id}/seo(id=${post.id})}" class="tab active">SEO</a>
+            <a th:href="@{/posts/{id}/outline(id=${post.id})}" class="tab">Outline</a>
+        </div>
+
+        <div th:if="${seoError}" class="alert alert-error" th:text="${seoError}">Error message</div>
+
+        <div th:unless="${seoError}" class="seo-preview">
+            <!-- Meta Preview -->
+            <section class="seo-section">
+                <h2>Search Engine Preview</h2>
+                <div class="serp-preview">
+                    <div class="serp-title" th:text="${metaTitle ?: post.title}">Meta Title Here - Max 60 chars</div>
+                    <div class="serp-url">example.com/<span th:text="${slug ?: 'post-slug'}">post-slug</span></div>
+                    <div class="serp-description" th:text="${metaDescription ?: 'No meta description'}">Meta description goes here. Should be around 155 characters for optimal display in search results.</div>
+                </div>
+                <div class="meta-stats">
+                    <span>Title: <strong th:text="${metaTitle?.length() ?: 0}">0</strong>/60 chars</span>
+                    <span>Description: <strong th:text="${metaDescription?.length() ?: 0}">0</strong>/155 chars</span>
+                </div>
+            </section>
+
+            <!-- Tags & Categories -->
+            <section class="seo-section">
+                <h2>Tags & Categories</h2>
+                <div class="tags-categories">
+                    <div class="tag-group">
+                        <h4>Tags</h4>
+                        <div class="tags">
+                            <span th:each="tag : ${tags}" class="tag" th:text="${tag}">tag</span>
+                            <span th:if="${#lists.isEmpty(tags)}" class="text-muted">No tags</span>
+                        </div>
+                    </div>
+                    <div class="tag-group">
+                        <h4>Categories</h4>
+                        <div class="tags">
+                            <span th:each="cat : ${categories}" class="tag tag-category" th:text="${cat}">category</span>
+                            <span th:if="${#lists.isEmpty(categories)}" class="text-muted">No categories</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section class="seo-section" th:if="${faqList != null && !#lists.isEmpty(faqList)}">
+                <h2>FAQ (Schema.org)</h2>
+                <div class="faq-list">
+                    <div th:each="faq, stat : ${faqList}" class="faq-item">
+                        <div class="faq-question">
+                            <span class="faq-number" th:text="${stat.index + 1}">1</span>
+                            <strong th:text="${faq.question}">Question here?</strong>
+                        </div>
+                        <div class="faq-answer" th:text="${faq.answer}">Answer here.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Image Alt Texts -->
+            <section class="seo-section" th:if="${imageAlts != null && !#lists.isEmpty(imageAlts)}">
+                <h2>Image Alt Texts</h2>
+                <table class="table table-compact">
+                    <thead>
+                        <tr>
+                            <th>Placeholder ID</th>
+                            <th>Alt Text</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="img : ${imageAlts}">
+                            <td><code th:text="${img.id}">hero</code></td>
+                            <td th:text="${img.alt}">Alt text description</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Structured Data -->
+            <section class="seo-section" th:if="${structuredData}">
+                <h2>Structured Data (JSON-LD)</h2>
+                <pre class="code-block"><code th:text="${structuredData}">{ "@context": "https://schema.org" }</code></pre>
+            </section>
+
+            <!-- Raw SEO JSON -->
+            <section class="seo-section">
+                <h2>Raw SEO Data</h2>
+                <details>
+                    <summary>View raw JSON</summary>
+                    <pre class="code-block" th:if="${post.seoMeta}"><code th:text="${post.seoMeta}">{ ... }</code></pre>
+                </details>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>AutoPost - AI Content Pipeline Preview</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "note": "실제 이미지 생성 및 업로드 후 media_id와 url이 채워집니다",
+  "hero": {
+    "media_id": null,
+    "url": "{{PENDING_UPLOAD}}/hero.png",
+    "alt": "따뜻한 조명 아래 소파와 러그가 조화롭게 배치된 깔끔한 거실 홈퍼니싱 예시"
+  },
+  "tips-diagram": {
+    "media_id": null,
+    "url": "{{PENDING_UPLOAD}}/tips-diagram.png",
+    "alt": "홈퍼니싱 7가지 방법을 아이콘으로 표현한 인포그래픽"
+  },
+  "room-compare": {
+    "media_id": null,
+    "url": "{{PENDING_UPLOAD}}/room-compare.png",
+    "alt": "거실, 침실, 주방 공간별 홈퍼니싱 핵심 포인트 비교 이미지"
+  },
+  "budget-table": {
+    "media_id": null,
+    "url": "{{PENDING_UPLOAD}}/budget-table.png",
+    "alt": "예산별 홈퍼니싱 추천 아이템을 단계적으로 보여주는 도표"
+  }
+}

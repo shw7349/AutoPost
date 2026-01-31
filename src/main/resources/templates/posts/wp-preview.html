@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${post.title ?: post.mainKeyword} + ' - WP Preview'">WP Preview - AutoPost</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a th:href="@{/}" class="logo">AutoPost</a>
+            <nav class="nav">
+                <a th:href="@{/}">Posts</a>
+                <a th:href="@{/h2-console}" target="_blank">DB Console</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main container">
+        <div class="breadcrumb">
+            <a th:href="@{/}">Posts</a> &gt;
+            <a th:href="@{/posts/{id}(id=${post.id})}" th:text="${post.executionDate}">2026-01-30</a> &gt;
+            <span>WP Preview</span>
+        </div>
+
+        <div class="post-tabs">
+            <a th:href="@{/posts/{id}(id=${post.id})}" class="tab">Content</a>
+            <a th:href="@{/posts/{id}/wp(id=${post.id})}" class="tab active">WP Preview</a>
+            <a th:href="@{/posts/{id}/seo(id=${post.id})}" class="tab">SEO</a>
+            <a th:href="@{/posts/{id}/outline(id=${post.id})}" class="tab">Outline</a>
+        </div>
+
+        <div class="wp-preview">
+            <div class="wp-meta-bar">
+                <div class="wp-meta-item">
+                    <label>Status:</label>
+                    <span class="badge" th:text="${wpStatus ?: 'draft'}">draft</span>
+                </div>
+                <div class="wp-meta-item">
+                    <label>Slug:</label>
+                    <code th:text="${wpSlug ?: '-'}">post-slug</code>
+                </div>
+            </div>
+
+            <div class="wp-article">
+                <header class="wp-article-header">
+                    <h1 class="wp-title" th:text="${wpTitle ?: post.title ?: post.mainKeyword}">WordPress Title</h1>
+                    <p class="wp-excerpt" th:if="${wpExcerpt}" th:text="${wpExcerpt}">Excerpt text here...</p>
+                </header>
+
+                <article class="wp-content" th:utext="${wpContent}">
+                    WordPress HTML content will be rendered here.
+                </article>
+            </div>
+
+            <div class="wp-payload-section">
+                <h3>Raw WP Payload</h3>
+                <pre class="code-block" th:if="${post.wpPayload}"><code th:text="${post.wpPayload}">{ ... }</code></pre>
+                <p th:unless="${post.wpPayload}" class="text-muted">No WP payload generated yet.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>AutoPost - AI Content Pipeline Preview</p>
+        </div>
+    </footer>
+</body>
+</html>

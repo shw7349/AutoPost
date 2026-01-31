@@ -1,0 +1,45 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+out/
+
+# H2 Database
+data/
+*.db
+*.trace.db
+*.lock.db
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kotlin
+*.class
+*.jar
+*.war
+*.ear
+
+# Spring Boot - Local Configuration (API Keys)
+application-local.yml
+application-local.properties
+**/application-local.yml
+**/application-local.properties
+
+# Environment files
+.env
+.env.local
+*.env

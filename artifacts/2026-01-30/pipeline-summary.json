@@ -1,0 +1,36 @@
+{
+  "execution_date": "2026-01-30",
+  "status": "COMPLETED",
+  "final_state": "SEO_DONE",
+  "next_state": "IMAGES_PENDING → PUBLISHED",
+  "summary": {
+    "main_keyword": "홈퍼니싱 인테리어 꿀팁",
+    "post_title": "2026 홈퍼니싱 완벽 가이드: 적은 비용으로 집 분위기 바꾸는 7가지 방법",
+    "post_type": "guide",
+    "word_count_approx": 2100,
+    "images_planned": 4,
+    "faq_count": 5
+  },
+  "artifacts": [
+    {"step": "00", "file": "00-input-candidates.json", "description": "트렌드 키워드 후보 및 사이트 설정"},
+    {"step": "01", "file": "01-selected-keyword.json", "description": "선정된 키워드 및 글 방향"},
+    {"step": "02", "file": "02-outline.json", "description": "콘텐츠 아웃라인 (H2/H3 구조, 이미지 배치)"},
+    {"step": "03", "file": "03-draft.md", "description": "본문 초안"},
+    {"step": "04", "file": "04-claim-report.json", "description": "사실 검증 리포트"},
+    {"step": "04", "file": "04-verified.md", "description": "검증 후 수정된 본문"},
+    {"step": "05", "file": "05-changes.json", "description": "표절 방지 수정 내역"},
+    {"step": "05", "file": "05-plagiarism-safe.md", "description": "리라이팅된 본문"},
+    {"step": "06", "file": "06-edited.md", "description": "편집 완료된 최종 본문"},
+    {"step": "07", "file": "07-seo.json", "description": "SEO 메타, FAQ, 태그, ALT"},
+    {"step": "08", "file": "08-image-plan.json", "description": "DALL-E 이미지 프롬프트"},
+    {"step": "09", "file": "09-media-map.json", "description": "이미지 업로드 매핑 (pending)"},
+    {"step": "09", "file": "09-wp-payload.json", "description": "WordPress REST API 페이로드"}
+  ],
+  "pending_actions": [
+    "DALL-E API로 08-image-plan.json 기반 이미지 4장 생성",
+    "생성된 이미지를 WordPress Media Library에 업로드",
+    "09-media-map.json의 media_id와 url 업데이트",
+    "09-wp-payload.json의 플레이스홀더를 실제 값으로 치환",
+    "/wp-json/wp/v2/posts로 POST 요청 실행"
+  ]
+}

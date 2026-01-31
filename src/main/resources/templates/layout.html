@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle != null} ? ${pageTitle} + ' - AutoPost' : 'AutoPost'">AutoPost</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a th:href="@{/}" class="logo">AutoPost</a>
+            <nav class="nav">
+                <a th:href="@{/}">Posts</a>
+                <a th:href="@{/h2-console}" target="_blank">DB Console</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main container">
+        <div th:replace="~{${content}}"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>AutoPost - AI Content Pipeline Preview</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# =============================================================================
+# LOCAL CONFIGURATION TEMPLATE
+# =============================================================================
+# Copy this file to application-local.yml and fill in your API keys
+# Run with: ./gradlew bootRun --args='--spring.profiles.active=local'
+# =============================================================================
+
+# OpenAI / GPT API
+openai:
+  api-key: YOUR_OPENAI_API_KEY
+  model: gpt-4o
+  base-url: https://api.openai.com/v1
+
+# Anthropic / Claude API
+anthropic:
+  api-key: YOUR_ANTHROPIC_API_KEY
+  model: claude-sonnet-4-20250514
+
+# DALL-E Image Generation
+dalle:
+  api-key: ${openai.api-key}
+  model: dall-e-3
+  size: 1024x1024
+  quality: standard
+
+# HyperCLOVA X (Naver)
+hyperclova:
+  api-key: YOUR_HYPERCLOVA_API_KEY
+  api-key-primary: YOUR_HYPERCLOVA_PRIMARY_KEY
+  base-url: https://clovastudio.apigw.ntruss.com
+
+# WordPress REST API
+wordpress:
+  base-url: https://your-wordpress-site.com
+  username: YOUR_WP_USERNAME
+  application-password: YOUR_WP_APPLICATION_PASSWORD
+
+# AWS S3 (Image Storage)
+aws:
+  access-key: YOUR_AWS_ACCESS_KEY
+  secret-key: YOUR_AWS_SECRET_KEY
+  s3:
+    bucket: your-bucket-name
+    region: ap-northeast-2
+
+# Google Trends API (Optional)
+google:
+  trends:
+    api-key: YOUR_GOOGLE_API_KEY
+
+# Naver DataLab API (Optional)
+naver:
+  client-id: YOUR_NAVER_CLIENT_ID
+  client-secret: YOUR_NAVER_CLIENT_SECRET

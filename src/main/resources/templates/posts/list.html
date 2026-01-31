@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts - AutoPost</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a th:href="@{/}" class="logo">AutoPost</a>
+            <nav class="nav">
+                <a th:href="@{/}" class="active">Posts</a>
+                <a th:href="@{/generate}">Generate</a>
+                <a th:href="@{/h2-console}" target="_blank">DB Console</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main container">
+        <div class="page-header">
+            <h1>Posts</h1>
+            <div class="actions">
+                <a th:href="@{/generate}" class="btn btn-primary">Generate New Post</a>
+                <button onclick="importToday()" class="btn">Import Artifacts</button>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(posts)}" class="empty-state">
+            <p>No posts yet. Import artifacts to get started.</p>
+            <code>POST /api/posts/import/{date}</code>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(posts)}" class="posts-list">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Keyword</th>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>State</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="post : ${posts}" th:classappend="${post.state.name() == 'PUBLISHED'} ? 'published' : (${post.state.name() == 'FAILED'} ? 'failed' : '')">
+                        <td th:text="${post.executionDate}">2026-01-30</td>
+                        <td>
+                            <span class="keyword" th:text="${post.mainKeyword}">Keyword</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/posts/{id}(id=${post.id})}" th:text="${post.title ?: '(No title)'}">Title</a>
+                        </td>
+                        <td>
+                            <span class="badge badge-type" th:text="${post.postType ?: '-'}">guide</span>
+                        </td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="'badge-' + ${post.state.name().toLowerCase()}"
+                                  th:text="${post.state.description}">State</span>
+                        </td>
+                        <td class="actions-cell">
+                            <a th:href="@{/posts/{id}(id=${post.id})}" class="btn btn-sm">View</a>
+                            <a th:href="@{/posts/{id}/wp(id=${post.id})}" class="btn btn-sm">WP</a>
+                            <a th:href="@{/posts/{id}/seo(id=${post.id})}" class="btn btn-sm">SEO</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>AutoPost - AI Content Pipeline Preview</p>
+        </div>
+    </footer>
+
+    <script th:inline="javascript">
+        function importToday() {
+            const today = new Date().toISOString().split('T')[0];
+            const date = prompt('Enter date to import (YYYY-MM-DD):', today);
+            if (date) {
+                fetch(`/api/posts/import/${date}`, { method: 'POST' })
+                    .then(res => res.json())
+                    .then(data => {
+                        alert(data.message);
+                        if (data.status === 'created' || data.status === 'exists') {
+                            location.reload();
+                        }
+                    })
+                    .catch(err => alert('Import failed: ' + err));
+            }
+        }
+    </script>
+</body>
+</html>

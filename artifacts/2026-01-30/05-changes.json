@@ -1,0 +1,40 @@
+{
+  "changes": [
+    {
+      "section": "도입부",
+      "original_pattern": "집에서 보내는 시간이 늘어나면서",
+      "change": "도입 문장을 질문형으로 전환하고 독자 중심 시점으로 변경",
+      "reason": "흔한 도입 패턴 회피"
+    },
+    {
+      "section": "홈퍼니싱 정의",
+      "original_pattern": "~을 말합니다 / ~를 뜻합니다",
+      "change": "정의 문장 구조를 예시 중심으로 재구성",
+      "reason": "설명문 정형화 패턴 회피"
+    },
+    {
+      "section": "7가지 방법",
+      "original_pattern": "~하면 됩니다 반복",
+      "change": "문장 끝 어미를 다양화 (해보세요, 좋습니다, 효과적입니다 등)",
+      "reason": "반복 어미 패턴 분산"
+    },
+    {
+      "section": "체크리스트",
+      "original_pattern": "일반적인 체크 항목 나열",
+      "change": "질문 형태로 전환하여 독자 참여 유도",
+      "reason": "리스트 형식 차별화"
+    },
+    {
+      "section": "마무리",
+      "original_pattern": "~가장 중요한 건",
+      "change": "핵심 메시지를 은유적 표현으로 마무리",
+      "reason": "결론 패턴 다양화"
+    }
+  ],
+  "keyword_distribution": {
+    "홈퍼니싱": 12,
+    "인테리어": 4,
+    "공간": 15,
+    "assessment": "자연스러운 분산, 과도 반복 없음"
+  }
+}

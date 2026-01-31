@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${post.title ?: post.mainKeyword} + ' - AutoPost'">Post Detail - AutoPost</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a th:href="@{/}" class="logo">AutoPost</a>
+            <nav class="nav">
+                <a th:href="@{/}">Posts</a>
+                <a th:href="@{/h2-console}" target="_blank">DB Console</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main container">
+        <div class="breadcrumb">
+            <a th:href="@{/}">Posts</a> &gt;
+            <span th:text="${post.executionDate}">2026-01-30</span>
+        </div>
+
+        <div class="post-header">
+            <div class="post-meta">
+                <span class="date" th:text="${post.executionDate}">2026-01-30</span>
+                <span class="badge"
+                      th:classappend="'badge-' + ${post.state.name().toLowerCase()}"
+                      th:text="${post.state.description}">State</span>
+                <span class="badge badge-type" th:if="${post.postType}" th:text="${post.postType}">guide</span>
+            </div>
+            <h1 th:text="${post.title ?: post.mainKeyword}">Post Title</h1>
+            <div class="keyword-info">
+                <strong>Main Keyword:</strong> <span th:text="${post.mainKeyword}">keyword</span>
+            </div>
+        </div>
+
+        <div class="post-tabs">
+            <a th:href="@{/posts/{id}(id=${post.id})}" class="tab active">Content</a>
+            <a th:href="@{/posts/{id}/wp(id=${post.id})}" class="tab">WP Preview</a>
+            <a th:href="@{/posts/{id}/seo(id=${post.id})}" class="tab">SEO</a>
+            <a th:href="@{/posts/{id}/outline(id=${post.id})}" class="tab">Outline</a>
+        </div>
+
+        <div class="post-content">
+            <div class="content-section">
+                <h2>Final Edited Content</h2>
+                <div class="rendered-content" th:utext="${renderedContent}">
+                    Rendered markdown content will appear here.
+                </div>
+            </div>
+
+            <aside class="post-sidebar">
+                <div class="sidebar-section">
+                    <h3>State Management</h3>
+                    <select id="state-select" class="select" th:data-post-id="${post.id}">
+                        <option th:each="state : ${states}"
+                                th:value="${state.name()}"
+                                th:text="${state.description}"
+                                th:selected="${state == post.state}">State</option>
+                    </select>
+                    <button onclick="updateState()" class="btn btn-primary btn-block">Update State</button>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Timeline</h3>
+                    <dl class="meta-list">
+                        <dt>Created</dt>
+                        <dd th:text="${#temporals.format(post.createdAt, 'yyyy-MM-dd HH:mm')}">2026-01-30 10:00</dd>
+                        <dt>Updated</dt>
+                        <dd th:text="${#temporals.format(post.updatedAt, 'yyyy-MM-dd HH:mm')}">2026-01-30 12:00</dd>
+                        <dt th:if="${post.publishedAt}">Published</dt>
+                        <dd th:if="${post.publishedAt}" th:text="${#temporals.format(post.publishedAt, 'yyyy-MM-dd HH:mm')}">2026-01-30 14:00</dd>
+                    </dl>
+                </div>
+
+                <div class="sidebar-section" th:if="${post.supportKeywords}">
+                    <h3>Support Keywords</h3>
+                    <div class="tags" th:with="keywords=${post.supportKeywords}">
+                        <span th:text="${keywords}">keywords json</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>AutoPost - AI Content Pipeline Preview</p>
+        </div>
+    </footer>
+
+    <script>
+        function updateState() {
+            const select = document.getElementById('state-select');
+            const postId = select.dataset.postId;
+            const newState = select.value;
+
+            fetch(`/api/posts/${postId}/state`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ state: newState })
+            })
+            .then(res => {
+                if (res.ok) {
+                    location.reload();
+                } else if (res.status === 409) {
+                    alert('Invalid state transition');
+                } else {
+                    alert('Failed to update state');
+                }
+            })
+            .catch(err => alert('Error: ' + err));
+        }
+    </script>
+</body>
+</html>

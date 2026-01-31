@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${post.title ?: post.mainKeyword} + ' - Outline'">Outline - AutoPost</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a th:href="@{/}" class="logo">AutoPost</a>
+            <nav class="nav">
+                <a th:href="@{/}">Posts</a>
+                <a th:href="@{/h2-console}" target="_blank">DB Console</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main container">
+        <div class="breadcrumb">
+            <a th:href="@{/}">Posts</a> &gt;
+            <a th:href="@{/posts/{id}(id=${post.id})}" th:text="${post.executionDate}">2026-01-30</a> &gt;
+            <span>Outline</span>
+        </div>
+
+        <div class="post-tabs">
+            <a th:href="@{/posts/{id}(id=${post.id})}" class="tab">Content</a>
+            <a th:href="@{/posts/{id}/wp(id=${post.id})}" class="tab">WP Preview</a>
+            <a th:href="@{/posts/{id}/seo(id=${post.id})}" class="tab">SEO</a>
+            <a th:href="@{/posts/{id}/outline(id=${post.id})}" class="tab active">Outline</a>
+        </div>
+
+        <div th:if="${outlineError}" class="alert alert-error" th:text="${outlineError}">Error message</div>
+
+        <div th:unless="${outlineError}" class="outline-preview">
+            <!-- Title Candidates -->
+            <section class="outline-section" th:if="${titleCandidates != null && !#lists.isEmpty(titleCandidates)}">
+                <h2>Title Candidates</h2>
+                <ul class="title-list">
+                    <li th:each="title, stat : ${titleCandidates}"
+                        th:classappend="${title == selectedTitle} ? 'selected' : ''">
+                        <span th:text="${title}">Title option</span>
+                        <span th:if="${title == selectedTitle}" class="badge badge-success">Selected</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Content Structure -->
+            <section class="outline-section" th:if="${sections != null && !#lists.isEmpty(sections)}">
+                <h2>Content Structure</h2>
+                <div class="outline-tree">
+                    <div th:each="section, iterStat : ${sections}" class="outline-item">
+                        <div class="outline-header">
+                            <span class="section-number" th:text="|H2.${iterStat.count}|">H2.1</span>
+                            <strong th:text="${section.h2}">Section Title</strong>
+                        </div>
+                        <p class="outline-summary" th:if="${section.summary}" th:text="${section.summary}">Summary line</p>
+
+                        <ul class="outline-bullets" th:if="${section.bullets != null && !#lists.isEmpty(section.bullets)}">
+                            <li th:each="bullet : ${section.bullets}" th:text="${bullet}">Bullet point</li>
+                        </ul>
+
+                        <div class="outline-placeholders" th:if="${section.placeholders != null && !#lists.isEmpty(section.placeholders)}">
+                            <div th:each="ph : ${section.placeholders}" class="placeholder-item">
+                                <span class="placeholder-badge" th:text="${ph.type}">hero</span>
+                                <code th:text="${ph.id}">placeholder_id</code>
+                                <span class="placeholder-ratio" th:text="${ph.ratio}">16:9</span>
+                                <span class="placeholder-desc" th:text="${ph.desc}">Description</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Questions -->
+            <section class="outline-section" th:if="${faqQuestions != null && !#lists.isEmpty(faqQuestions)}">
+                <h2>Planned FAQ Questions</h2>
+                <ol class="faq-questions">
+                    <li th:each="q : ${faqQuestions}" th:text="${q}">Question?</li>
+                </ol>
+            </section>
+
+            <!-- Raw Outline JSON -->
+            <section class="outline-section">
+                <h2>Raw Outline Data</h2>
+                <details>
+                    <summary>View raw JSON</summary>
+                    <pre class="code-block" th:if="${post.outline}"><code th:text="${post.outline}">{ ... }</code></pre>
+                </details>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>AutoPost - AI Content Pipeline Preview</p>
+        </div>
+    </footer>
+</body>
+</html>

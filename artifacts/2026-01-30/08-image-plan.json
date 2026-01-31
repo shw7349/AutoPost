@@ -1,0 +1,43 @@
+{
+  "style_guide": "미니멀하고 깨끗한 스칸디나비안 스타일, 밝고 따뜻한 조명, 텍스트/로고/워터마크 없음, 실존 인물 없음, 자연스러운 생활 공간 느낌",
+  "images": [
+    {
+      "placeholder_id": "hero",
+      "ratio": "16:9",
+      "size": "1792x1024",
+      "prompt_ko": "밝은 자연광이 들어오는 현대적인 거실, 베이지색 패브릭 소파 위에 쿠션 3개, 바닥에 깔린 둥근 러그, 옆에 작은 사이드테이블과 플로어 램프, 창가에 작은 화분, 미니멀하고 따뜻한 분위기, 인테리어 잡지 스타일, 사람 없음, 텍스트 없음",
+      "prompt_en": "Bright modern living room with natural light streaming through windows, beige fabric sofa with 3 decorative cushions, round rug on wooden floor, small side table with floor lamp, small potted plant by window, minimalist warm Scandinavian style, interior magazine aesthetic, no people, no text, no logos",
+      "negative_prompt": "텍스트, 로고, 워터마크, 실존 인물, 브랜드명, 글자, 사람, 어두운 분위기",
+      "purpose": "대표 이미지 - 홈퍼니싱 완성된 공간 예시"
+    },
+    {
+      "placeholder_id": "tips-diagram",
+      "ratio": "1:1",
+      "size": "1024x1024",
+      "prompt_ko": "7개의 미니멀한 아이콘이 원형으로 배치된 인포그래픽 스타일 일러스트, 전구 아이콘, 러그 아이콘, 커튼 아이콘, 액자 아이콘, 화분 아이콘, 수납박스 아이콘, 디퓨저 아이콘, 파스텔톤 배경, 깨끗하고 심플한 플랫 디자인, 텍스트 없음",
+      "prompt_en": "Minimalist infographic style illustration with 7 simple icons arranged in a circle, light bulb icon, rug icon, curtain icon, picture frame icon, plant pot icon, storage box icon, diffuser icon, soft pastel background, clean flat design style, no text, no labels, no words",
+      "negative_prompt": "텍스트, 글자, 라벨, 복잡한 배경, 3D 렌더링, 실사",
+      "purpose": "7가지 팁 시각화 - 아이콘 기반 도식"
+    },
+    {
+      "placeholder_id": "room-compare",
+      "ratio": "16:9",
+      "size": "1792x1024",
+      "prompt_ko": "3개로 분할된 이미지, 왼쪽은 따뜻한 조명의 거실 모습, 가운데는 차분한 톤의 침실 모습, 오른쪽은 깔끔한 주방 식탁 모습, 각각 홈퍼니싱이 잘 된 공간, 밝고 깨끗한 느낌, 미니멀 인테리어 스타일, 사람 없음, 텍스트 없음",
+      "prompt_en": "Triptych image showing three rooms side by side, left panel cozy living room with warm lighting, center panel calm bedroom with neutral tones, right panel clean kitchen dining area with small plant, all rooms showing well-furnished minimalist interior style, bright and clean aesthetic, no people, no text, no labels",
+      "negative_prompt": "텍스트, 라벨, 글자, 사람, 어두운 분위기, 지저분한 공간",
+      "purpose": "공간별 비교 - 거실/침실/주방"
+    },
+    {
+      "placeholder_id": "budget-table",
+      "ratio": "4:3",
+      "size": "1536x1152",
+      "prompt_ko": "4단계로 쌓아 올린 계단형 일러스트, 맨 아래 단계에 작은 전구와 쿠션 아이콘, 두번째 단계에 러그와 커튼 아이콘, 세번째 단계에 사이드테이블과 조명 아이콘, 맨 위 단계에 소파 아이콘, 위로 갈수록 크기가 커지는 구조, 파스텔톤 그라데이션 배경, 플랫 디자인, 텍스트 없음",
+      "prompt_en": "Stepped pyramid infographic illustration showing 4 tiers, bottom tier with small light bulb and cushion icons, second tier with rug and curtain icons, third tier with side table and lamp icons, top tier with sofa icon, items getting larger toward top suggesting budget increase, soft pastel gradient background, flat design style, no text, no numbers, no labels",
+      "negative_prompt": "텍스트, 숫자, 글자, 라벨, 복잡한 배경, 실사",
+      "purpose": "예산별 추천 아이템 시각화"
+    }
+  ],
+  "total_images": 4,
+  "generation_notes": "모든 이미지에서 텍스트/로고/브랜드명 제외 필수. 실사 느낌보다는 깔끔한 일러스트 또는 잡지 스타일 선호."
+}
