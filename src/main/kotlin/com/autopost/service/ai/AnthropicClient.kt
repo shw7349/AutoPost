@@ -28,7 +28,7 @@ class AnthropicClient(
     override fun chat(prompt: String, systemPrompt: String?): String {
         val request = mutableMapOf<String, Any>(
             "model" to properties.model,
-            "max_tokens" to 4096,
+            "max_tokens" to 8192,
             "messages" to listOf(
                 mapOf("role" to "user", "content" to prompt)
             )

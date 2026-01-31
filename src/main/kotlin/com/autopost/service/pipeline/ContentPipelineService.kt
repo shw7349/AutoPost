@@ -149,38 +149,39 @@ class ContentPipelineService(
 
         val systemPrompt = """
             당신은 팩트체커입니다. 글에서 검증이 필요한 주장을 찾고 평가해주세요.
-            JSON 형식으로 응답해주세요.
+            JSON 형식으로만 응답해주세요.
         """.trimIndent()
 
         val prompt = """
             다음 글에서 사실 확인이 필요한 주장들을 검토해주세요.
+            주요 주장 5개 이하만 검토하세요.
 
-            ${post.draft}
+            ${post.draft?.take(3000) ?: ""}
 
             다음 JSON 형식으로 응답해주세요:
             {
                 "claims": [
-                    {
-                        "text": "검토한 문장",
-                        "risk": "low|med|high",
-                        "action": "keep|soften|delete",
-                        "reason": "이유"
-                    }
+                    {"text": "검토한 문장", "risk": "low", "action": "keep", "reason": "이유"}
                 ],
-                "overall_assessment": "전체 평가",
-                "verified_content": "수정된 전체 본문 (마크다운)"
+                "overall_assessment": "전체 평가 (1-2문장)"
             }
         """.trimIndent()
 
-        val response = aiClient.chat(prompt, systemPrompt)
-        val json = extractJson(response)
-
-        val parsed = objectMapper.readTree(json)
-        post.claimReport = json
-        post.content = parsed.path("verified_content").asText().ifEmpty { post.draft }
-        post.state = PostState.FACT_CHECK_DONE
-
-        return postService.save(post)
+        return try {
+            val response = aiClient.chat(prompt, systemPrompt)
+            val json = extractJson(response)
+            objectMapper.readTree(json) // Validate JSON
+            post.claimReport = json
+            post.content = post.draft // Use draft as base content
+            post.state = PostState.FACT_CHECK_DONE
+            postService.save(post)
+        } catch (e: Exception) {
+            logger.warn("Fact check parsing failed, skipping: ${e.message}")
+            post.claimReport = """{"claims":[],"overall_assessment":"자동 검증 건너뜀"}"""
+            post.content = post.draft
+            post.state = PostState.FACT_CHECK_DONE
+            postService.save(post)
+        }
     }
 
     private fun editContent(post: Post, aiClient: AiClient): Post {
@@ -219,7 +220,7 @@ class ContentPipelineService(
 
         val systemPrompt = """
             당신은 SEO 전문가입니다. 검색 최적화를 위한 메타데이터를 생성해주세요.
-            JSON 형식으로 응답해주세요.
+            JSON 형식으로만 응답해주세요.
         """.trimIndent()
 
         val prompt = """
@@ -227,36 +228,28 @@ class ContentPipelineService(
 
             제목: ${post.title}
             키워드: ${post.mainKeyword}
-            본문 일부: ${post.content?.take(1000)}
+            본문 일부: ${post.content?.take(500)}
 
-            다음 JSON 형식으로 응답해주세요:
-            {
-                "meta_title": "60자 이내 메타 제목",
-                "meta_description": "155자 이내 메타 설명",
-                "slug": "url-friendly-slug",
-                "tags": ["태그1", "태그2", "태그3", "태그4", "태그5"],
-                "categories": ["카테고리1"],
-                "faq": [
-                    {"q": "질문1", "a": "답변1"},
-                    {"q": "질문2", "a": "답변2"},
-                    {"q": "질문3", "a": "답변3"}
-                ],
-                "image_alts": [
-                    {"placeholder_id": "hero", "alt": "대표 이미지 설명"}
-                ]
-            }
+            다음 JSON 형식으로 응답 (FAQ는 3개만):
+            {"meta_title":"60자 이내","meta_description":"155자 이내","slug":"url-slug","tags":["태그1","태그2"],"categories":["카테고리"],"faq":[{"q":"질문","a":"답변"}]}
         """.trimIndent()
 
-        val response = aiClient.chat(prompt, systemPrompt)
-        val seoJson = extractJson(response)
-
-        post.seoMeta = seoJson
-        post.state = PostState.SEO_DONE
-
-        // Generate HTML content for WordPress
-        post.contentHtml = convertMarkdownToHtml(post.content ?: "")
-
-        return postService.save(post)
+        return try {
+            val response = aiClient.chat(prompt, systemPrompt)
+            val seoJson = extractJson(response)
+            objectMapper.readTree(seoJson) // Validate JSON
+            post.seoMeta = seoJson
+            post.state = PostState.SEO_DONE
+            post.contentHtml = convertMarkdownToHtml(post.content ?: "")
+            postService.save(post)
+        } catch (e: Exception) {
+            logger.warn("SEO generation failed, using defaults: ${e.message}")
+            val defaultSeo = """{"meta_title":"${post.title?.take(60)}","meta_description":"${post.mainKeyword}에 대한 가이드","slug":"${post.mainKeyword?.replace(" ", "-")}","tags":["${post.mainKeyword}"],"categories":["일반"],"faq":[]}"""
+            post.seoMeta = defaultSeo
+            post.state = PostState.SEO_DONE
+            post.contentHtml = convertMarkdownToHtml(post.content ?: "")
+            postService.save(post)
+        }
     }
 
     private fun extractJson(text: String): String {

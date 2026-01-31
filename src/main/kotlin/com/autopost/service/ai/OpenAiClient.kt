@@ -36,7 +36,7 @@ class OpenAiClient(
             "model" to properties.model,
             "messages" to messages,
             "temperature" to 0.7,
-            "max_tokens" to 4096
+            "max_tokens" to 8192
         )
 
         logger.info("Calling OpenAI API with model: ${properties.model}")
